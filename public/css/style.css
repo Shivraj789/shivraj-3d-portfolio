@@ -104,14 +104,14 @@ button {
   }
 }
 
-/* Ambient Hologram Video Backdrop behind 3D Canvas (rotated 90deg CW upright) */
+/* Ambient Hologram Video Backdrop behind 3D Canvas (rotated -90deg upright) */
 .hologram-video-bg {
   position: fixed;
   top: 50%;
   left: 50%;
   width: max(100vh, 56.25vw);
   height: max(100vw, 177.78vh);
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: translate(-50%, -50%) rotate(-90deg);
   object-fit: cover;
   z-index: 0;
   opacity: 0.22;
@@ -880,14 +880,14 @@ main, footer {
   border: 1px solid rgba(0, 240, 255, 0.35);
 }
 
-/* Source MP4 is encoded 90deg CCW; rotate 90deg CW inside 16:9 frame */
+/* Source MP4 is rotated +90deg; rotate -90deg inside 16:9 frame */
 .operator-reel-video {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 56.25%;
   height: 177.78%;
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: translate(-50%, -50%) rotate(-90deg);
   object-fit: cover;
   display: block;
 }
@@ -959,7 +959,7 @@ main, footer {
   left: 50%;
   width: 56.25%;
   height: 177.78%;
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: translate(-50%, -50%) rotate(-90deg);
   object-fit: cover;
   display: block;
 }

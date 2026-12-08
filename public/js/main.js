@@ -1,7 +1,7 @@
-import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.4';
-import { buildProjectCoverDataUri } from './gfxArt.js?v=2.4';
-import { AnimeAudioEngine } from './animeAudio.js?v=2.4';
-import { CyberScene3D } from './scene3d.js?v=2.4';
+import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.5';
+import { buildProjectCoverDataUri } from './gfxArt.js?v=2.5';
+import { AnimeAudioEngine } from './animeAudio.js?v=2.5';
+import { CyberScene3D } from './scene3d.js?v=2.5';
 
 const BASE_PATH = (window.__BASE_PATH__ || '/').replace(/\/+$/, '') || '';
 
