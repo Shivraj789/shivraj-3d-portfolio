@@ -104,12 +104,14 @@ button {
   }
 }
 
-/* Ambient Hologram Video Backdrop behind 3D Canvas */
+/* Ambient Hologram Video Backdrop behind 3D Canvas (rotated 90deg CW upright) */
 .hologram-video-bg {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 50%;
+  left: 50%;
+  width: max(100vh, 56.25vw);
+  height: max(100vw, 177.78vh);
+  transform: translate(-50%, -50%) rotate(90deg);
   object-fit: cover;
   z-index: 0;
   opacity: 0.22;
@@ -871,16 +873,21 @@ main, footer {
 .operator-visual--video {
   position: relative;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border-radius: 6px;
   overflow: hidden;
   background: #060810;
   border: 1px solid rgba(0, 240, 255, 0.35);
 }
 
+/* Source MP4 is encoded 90deg CCW; rotate 90deg CW inside 16:9 frame */
 .operator-reel-video {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56.25%;
+  height: 177.78%;
+  transform: translate(-50%, -50%) rotate(90deg);
   object-fit: cover;
   display: block;
 }
@@ -938,13 +945,30 @@ main, footer {
 }
 
 .cinema-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
   background: #04050a;
+  overflow: hidden;
 }
 
 .cinema-video {
-  width: 100%;
-  max-height: 70vh;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56.25%;
+  height: 177.78%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  object-fit: cover;
   display: block;
+}
+
+.cinema-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .cinema-foot {

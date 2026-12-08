@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/css/style.css?v=2.3" />
+  <link rel="stylesheet" href="/css/style.css?v=2.4" />
 </head>
 <body>
   <!-- Custom Desktop Cyber Reticle Cursor -->
@@ -426,8 +426,8 @@
     </div>
   </footer>
 
-  <!-- Floating Anime OST Music Deck -->
-  <aside class="music-deck" id="musicDeck" aria-label="Anime Background Music Player">
+  <!-- Floating Anime OST Music Deck (starts compact; expands on click/play) -->
+  <aside class="music-deck is-collapsed" id="musicDeck" aria-label="Anime Background Music Player">
     <div class="deck-header">
       <div class="deck-badge">
         <span class="pulse-dot" id="deckDot"></span>
@@ -435,7 +435,7 @@
       </div>
       <div class="deck-controls-mini">
         <button type="button" class="mini-btn" id="sfxToggleBtn" title="Toggle UI Sound FX">SFX: ON</button>
-        <button type="button" class="mini-btn" id="deckCollapseBtn" title="Minimize/Expand Player" aria-label="Collapse Music Player">▾</button>
+        <button type="button" class="mini-btn" id="deckCollapseBtn" title="Minimize/Expand Player" aria-label="Expand Music Player">▴</button>
       </div>
     </div>
 
@@ -574,15 +574,19 @@
     <div class="modal-card modal-card--wide">
       <button type="button" class="modal-close" id="closeVideoModal" aria-label="Close Video Cinema">✕</button>
       <div class="cinema-wrap">
-        <video id="cinemaVideo" class="cinema-video" src="/media/anime-reel.mp4" controls loop playsinline></video>
+        <video id="cinemaVideo" class="cinema-video" src="/media/anime-reel.mp4" loop playsinline></video>
       </div>
       <div class="modal-body cinema-foot">
-        <span class="mono-tag">HOLOGRAM_REEL // 3D ANIME VISUALIZER</span>
+        <div class="cinema-controls">
+          <button type="button" class="video-ctrl-btn" id="cinemaPlayBtn">⏸ PAUSE</button>
+          <button type="button" class="video-ctrl-btn" id="cinemaMuteBtn">🔊 SOUND</button>
+          <span class="mono-tag" id="cinemaTime">0:00 / 0:15</span>
+        </div>
         <button type="button" class="btn-cyber btn-cyber--ghost" id="closeVideoBtn2">CLOSE CINEMA</button>
       </div>
     </div>
   </div>
 
-  <script type="module" src="/js/main.js?v=2.3"></script>
+  <script type="module" src="/js/main.js?v=2.4"></script>
 </body>
 </html>

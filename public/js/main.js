@@ -1,7 +1,7 @@
-import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.3';
-import { buildProjectCoverDataUri } from './gfxArt.js?v=2.3';
-import { AnimeAudioEngine } from './animeAudio.js?v=2.3';
-import { CyberScene3D } from './scene3d.js?v=2.3';
+import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.4';
+import { buildProjectCoverDataUri } from './gfxArt.js?v=2.4';
+import { AnimeAudioEngine } from './animeAudio.js?v=2.4';
+import { CyberScene3D } from './scene3d.js?v=2.4';
 
 const BASE_PATH = (window.__BASE_PATH__ || '/').replace(/\/+$/, '') || '';
 
@@ -361,7 +361,13 @@ function initMusicDeck() {
 
   const togglePlay = () => {
     const playing = audioEngine.togglePlay();
-    if (playing) scene3d.triggerBurst(1.0);
+    if (playing) {
+      scene3d.triggerBurst(1.0);
+      if (window.innerWidth >= 768 && musicDeck?.classList.contains('is-collapsed')) {
+        musicDeck.classList.remove('is-collapsed');
+        if (deckCollapseBtn) deckCollapseBtn.textContent = '▾';
+      }
+    }
   };
 
   deckPlayBtn?.addEventListener('click', togglePlay);
@@ -625,10 +631,41 @@ function initHologramVideo() {
 
   const videoModal = document.getElementById('videoModal');
   const cinemaVideo = document.getElementById('cinemaVideo');
+  const cinemaPlayBtn = document.getElementById('cinemaPlayBtn');
+  const cinemaMuteBtn = document.getElementById('cinemaMuteBtn');
+  const cinemaTime = document.getElementById('cinemaTime');
 
   // Ensure smooth autoplay where allowed
   bgVideo?.play().catch(() => {});
   reelVideo?.play().catch(() => {});
+
+  const fmtTime = (sec) => {
+    const s = Math.max(0, Math.floor(sec || 0));
+    return `0:${String(s).padStart(2, '0')}`;
+  };
+
+  cinemaVideo?.addEventListener('timeupdate', () => {
+    if (cinemaTime) {
+      cinemaTime.textContent = `${fmtTime(cinemaVideo.currentTime)} / ${fmtTime(cinemaVideo.duration || 15)}`;
+    }
+  });
+
+  cinemaPlayBtn?.addEventListener('click', () => {
+    if (!cinemaVideo) return;
+    if (cinemaVideo.paused) {
+      cinemaVideo.play().catch(() => {});
+      cinemaPlayBtn.textContent = '⏸ PAUSE';
+    } else {
+      cinemaVideo.pause();
+      cinemaPlayBtn.textContent = '▶ PLAY';
+    }
+  });
+
+  cinemaMuteBtn?.addEventListener('click', () => {
+    if (!cinemaVideo) return;
+    cinemaVideo.muted = !cinemaVideo.muted;
+    cinemaMuteBtn.textContent = cinemaVideo.muted ? '🔇 MUTE' : '🔊 SOUND';
+  });
 
   toggleBgBtn?.addEventListener('click', () => {
     const isOff = bgVideo?.classList.toggle('is-off');
@@ -653,9 +690,13 @@ function initHologramVideo() {
     if (cinemaVideo) {
       cinemaVideo.currentTime = reelVideo ? reelVideo.currentTime : 0;
       cinemaVideo.muted = false;
-      cinemaVideo.play().catch(() => {
+      cinemaVideo.play().then(() => {
+        if (cinemaPlayBtn) cinemaPlayBtn.textContent = '⏸ PAUSE';
+        if (cinemaMuteBtn) cinemaMuteBtn.textContent = '🔊 SOUND';
+      }).catch(() => {
         cinemaVideo.muted = true;
         cinemaVideo.play().catch(() => {});
+        if (cinemaMuteBtn) cinemaMuteBtn.textContent = '🔇 MUTE';
       });
     }
   };
