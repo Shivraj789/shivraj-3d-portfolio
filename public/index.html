@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shivraj Singh (シヴラージ) — 3D Cyber-Anime Portfolio</title>
+  <meta name="description" content="Portfolio of Shivraj Singh (シヴラージ): 3D WebGL Animator, AI Systems Engineer (LangGraph & RAG), Android Security Researcher, Game Developer & UI/UX Brand Designer." />
+  <meta name="theme-color" content="#07080d" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shivraj Singh (シヴラージ) — 3D Cyber-Anime Portfolio" />
+  <meta property="og:description" content="Interactive Three.js WebGL 3D portfolio, AI & Security projects, career roadmap, and live Web Audio Anime OST synthesizer." />
+  <meta property="og:url" content="https://www.shivraj.in/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ShivrajSensei" />
+
+  <!-- Custom Inline SVG Cyber-Anime Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080d'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2300f0ff' stroke-width='3'/%3E%3Cpolygon points='32,12 50,46 14,46' fill='none' stroke='%23c4ff00' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23ff2a6d'/%3E%3C/svg%3E" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css?v=2.3" />
+</head>
+<body>
+  <!-- Custom Desktop Cyber Reticle Cursor -->
+  <div class="cyber-cursor" id="cyberCursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+  </div>
+
+  <!-- Ambient Holographic Anime Video Backdrop -->
+  <video
+    id="hologramVideoBg"
+    class="hologram-video-bg"
+    src="/media/anime-reel.mp4"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="auto"
+    aria-hidden="true"
+  ></video>
+
+  <!-- Full-Viewport Three.js WebGL 3D Canvas -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <!-- Subtle Anime Halftone & Scanline Overlay -->
+  <div class="hud-overlay" aria-hidden="true"></div>
+
+  <!-- Boot / Teleportation Intro Sequence -->
+  <div class="boot-screen" id="bootScreen" aria-hidden="true">
+    <div class="boot-box">
+      <div class="boot-tag">SYS.BOOT // シヴラージ_CORE_v2.0</div>
+      <div class="boot-title">INITIALIZING 3D MATRIX</div>
+      <div class="boot-bar"><span class="boot-progress" id="bootProgress"></span></div>
+      <div class="boot-meta">
+        <span>WEBGL SHADERS: READY</span>
+        <span>ANIME AUDIO SYNTH: STANDBY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Top Cyber HUD Navigation -->
+  <header class="top-hud" id="topHud">
+    <a href="/" class="brand-mark" data-route="/">
+      <span class="brand-orb"></span>
+      <span class="brand-text">SHIVRAJ</span>
+      <span class="brand-kana">シヴラージ</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a href="/" class="nav-link active" data-section="hero" data-route="/"><span>00</span> HOME</a>
+      <a href="/about" class="nav-link" data-section="about" data-route="/about"><span>01</span> ABOUT</a>
+      <a href="/skills" class="nav-link" data-section="skills" data-route="/skills"><span>02</span> ARSENAL</a>
+      <a href="/projects" class="nav-link" data-section="projects" data-route="/projects"><span>03</span> PROJECTS</a>
+      <a href="/roadmap" class="nav-link" data-section="roadmap" data-route="/roadmap"><span>04</span> ROADMAP</a>
+      <a href="/contact" class="nav-link" data-section="contact" data-route="/contact"><span>05</span> UPLINK</a>
+    </nav>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-pill hud-pill--lime" id="openResumeBtn" aria-label="Open Resume">
+        <span>CV // RESUME</span>
+      </button>
+      <button type="button" class="hud-pill hud-pill--cyan" id="quickMusicBtn" aria-label="Toggle Anime Background Music">
+        <span class="pulse-dot" id="headerMusicDot"></span>
+        <span id="headerMusicLabel">OST: OFF</span>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="drawer-header">
+        <span class="mono-tag">NAV_MATRIX // シヴラージ</span>
+        <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu">✕</button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="/" class="mobile-nav-link" data-section="hero" data-route="/"><span>00</span> HOME // PORTFOLIO</a>
+        <a href="/about" class="mobile-nav-link" data-section="about" data-route="/about"><span>01</span> ABOUT // OPERATOR</a>
+        <a href="/skills" class="mobile-nav-link" data-section="skills" data-route="/skills"><span>02</span> SKILLS // ARSENAL</a>
+        <a href="/projects" class="mobile-nav-link" data-section="projects" data-route="/projects"><span>03</span> PROJECTS // MISSIONS</a>
+        <a href="/roadmap" class="mobile-nav-link" data-section="roadmap" data-route="/roadmap"><span>04</span> ROADMAP // TIMELINE</a>
+        <a href="/contact" class="mobile-nav-link" data-section="contact" data-route="/contact"><span>05</span> CONTACT // UPLINK</a>
+      </nav>
+      <div class="drawer-footer">
+        <button type="button" class="btn-cyber btn-cyber--lime" id="drawerResumeBtn">VIEW RESUME / CV</button>
+        <a href="tel:+916375741585" class="mono-link">TEL/WECHAT: +916375741585</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Scrollable Experience -->
+  <main id="appMain">
+    <!-- SECTION 00: HERO -->
+    <section id="hero" class="section hero-section" data-route="/">
+      <div class="container hero-grid">
+        <div class="hero-top-meta">
+          <div class="gfx-badge">UI/UX DESIGN ・ LANGUAGE DESIGN ・ BRAND DESIGN</div>
+          <div class="gfx-coords">LAT 26.91 // 3D WEBGL ENGINE ACTIVE</div>
+        </div>
+
+        <div class="hero-centerpiece">
+          <!-- Anime GFX Selection Bounding Frame (inspired by uploaded GFX references) -->
+          <div class="gfx-selection-box">
+            <span class="handle tl"></span>
+            <span class="handle tr"></span>
+            <span class="handle bl"></span>
+            <span class="handle br"></span>
+            <div class="sticker-hello">HELLO, I'M SHIVRAJ ツ</div>
+
+            <div class="hero-title-stack">
+              <p class="hero-kicker">NEXT-GEN 3D ANIMATOR &amp; AI ENGINEER</p>
+              <h1 class="hero-display" data-text="PORTFOLIO">PORTFOLIO</h1>
+              <div class="hero-katakana-wrap">
+                <h2 class="hero-katakana">シヴラージ</h2>
+                <span class="kanji-seal" title="Soul / Spirit">魂</span>
+              </div>
+            </div>
+
+            <div class="idgaf-pill">3D // GLSL // ANIME OST // FULL-STACK</div>
+          </div>
+
+          <p class="hero-sub">
+            Building dangerous-level 3D WebGL interfaces, autonomous LangGraph AI agents,
+            Android security tooling, and high-voltage anime editorial experiences.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="/projects" class="btn-cyber btn-cyber--cyan" data-section="projects" data-route="/projects">
+              <span>EXPLORE 3D MISSIONS</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn-cyber btn-cyber--lime" id="heroPlayMusicBtn">
+              <span id="heroMusicIcon">▶</span>
+              <span id="heroMusicText">LAUNCH ANIME OST</span>
+            </button>
+            <button type="button" class="btn-cyber btn-cyber--ghost" id="overdriveBtn">
+              <span>⚡ 3D OVERDRIVE</span>
+            </button>
+            <button type="button" class="btn-cyber btn-cyber--ghost" id="toggleHoloBgBtn" aria-pressed="true">
+              <span id="holoBgLabel">✦ HOLO BG: ON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="contact-quick">
+            <span class="mono-label">TEL / WECHAT :</span>
+            <a href="tel:+916375741585" class="mono-value">+916375741585</a>
+          </div>
+          <div class="scroll-indicator">
+            <span>SCROLL TO WARP</span>
+            <span class="scroll-line"></span>
+          </div>
+          <div class="social-quick" aria-label="Social Media Links">
+            <a href="https://github.com/Shivraj789" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+            <a href="https://www.linkedin.com/in/shivraj-singh-b64ba0378" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+            <a href="https://x.com/ShivrajSensei" target="_blank" rel="noopener noreferrer" aria-label="X Twitter">X</a>
+            <a href="https://www.instagram.com/shivraj58961/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: ABOUT / OPERATOR -->
+    <section id="about" class="section" data-route="/about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">01 // OPERATOR PROFILE</span>
+          <h2 class="section-title">CRAFTING CODE LIKE <span class="accent-lime">ANIME</span> MOTION</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Anime GFX Operator Card (inspired by Ryo Yamada monochrome + eye crop card) -->
+          <div class="operator-gfx-card tilt-card">
+            <div class="gfx-card-top">
+              <span>GFX DESIGN</span>
+              <span class="gfx-bars"><i></i><i></i><i></i></span>
+              <span>2026 // 鬼</span>
+            </div>
+            <div class="operator-visual operator-visual--video">
+              <video
+                id="operatorReelVideo"
+                class="operator-reel-video"
+                src="/media/anime-reel.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <div class="video-scan-tint" aria-hidden="true"></div>
+              <span class="ret-corner tl"></span>
+              <span class="ret-corner tr"></span>
+              <span class="ret-corner bl"></span>
+              <span class="ret-corner br"></span>
+              <div class="video-hud-bar">
+                <span class="video-live-pill">● HOLOGRAM_REEL // 3D</span>
+                <div class="video-hud-btns">
+                  <button type="button" class="video-ctrl-btn" id="reelMuteBtn" aria-label="Toggle Video Audio">🔇 MUTE</button>
+                  <button type="button" class="video-ctrl-btn" id="reelExpandBtn" aria-label="Expand Video Cinema View">⛶ EXPAND</button>
+                </div>
+              </div>
+            </div>
+            <div class="gfx-card-footer">
+              <div>
+                <strong>SHIVRAJ SINGH</strong>
+                <small>@ShivrajSensei • UI/UX &amp; 3D Dev</small>
+              </div>
+              <div class="barcode-mini" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="about-lead">
+              I'm <strong>Shivraj Singh</strong> (<span class="accent-cyan">シヴラージ</span>), a creative technologist
+              and engineering student bridging <strong>3D WebGL animation</strong>, <strong>AI agent systems</strong>,
+              <strong>Android security</strong>, and <strong>brand/language design</strong>.
+            </p>
+            <p class="about-body">
+              From building AST-aware LangGraph code analyzers and FAISS campus assistants to reverse-engineering Android APKs
+              and crafting high-octane anime-inspired interfaces, every project is engineered for visual authority,
+              responsive precision, and real-world depth.
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-num">34+</span>
+                <span class="stat-label">GITHUB REPOSITORIES</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">10</span>
+                <span class="stat-label">ROADMAP MILESTONES</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">3D</span>
+                <span class="stat-label">WEBGL + SHADER CORE</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">OST</span>
+                <span class="stat-label">LIVE ANIME AUDIO SYNTH</span>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <button type="button" class="btn-cyber btn-cyber--lime" id="aboutResumeBtn">OPEN INTERACTIVE CV</button>
+              <a href="https://github.com/Shivraj789" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber--ghost">
+                GITHUB // SHIVRAJ789 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SKILLS / ARSENAL -->
+    <section id="skills" class="section" data-route="/skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">02 // TECHNICAL ARSENAL</span>
+          <h2 class="section-title">SYSTEMS &amp; <span class="accent-cyan">WEAPONS</span></h2>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PROJECTS / 3D CAROUSEL + GRID -->
+    <section id="projects" class="section" data-route="/projects">
+      <div class="container">
+        <div class="section-header section-header--row">
+          <div>
+            <span class="section-index">03 // DEPLOYED MISSIONS</span>
+            <h2 class="section-title">3D PROJECT <span class="accent-magenta">ARCHIVE</span></h2>
+          </div>
+          <div class="view-controls">
+            <button type="button" class="mode-btn active" id="modeCarouselBtn">3D CAROUSEL</button>
+            <button type="button" class="mode-btn" id="modeGridBtn">GRID VIEW</button>
+          </div>
+        </div>
+
+        <!-- 3D Carousel Stage (mobile-safe bounded perspective, zero clipping!) -->
+        <div class="carousel-wrapper" id="carouselWrapper">
+          <div class="carousel-stage" id="carouselStage" aria-roledescription="carousel">
+            <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="ctrl-btn" id="prevCardBtn" aria-label="Previous Project">← PREV</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button type="button" class="ctrl-btn" id="nextCardBtn" aria-label="Next Project">NEXT →</button>
+          </div>
+        </div>
+
+        <!-- Grid View (hidden unless toggled) -->
+        <div class="projects-grid hidden" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ROADMAP -->
+    <section id="roadmap" class="section" data-route="/roadmap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">04 // PROGRESSION LOG</span>
+          <h2 class="section-title">MY <span class="accent-lime">ROADMAP</span></h2>
+          <p class="section-subtitle">Education • Internships • Certifications • Career Path</p>
+        </div>
+
+        <div class="roadmap-filters" id="roadmapFilters" role="tablist" aria-label="Filter Roadmap Milestones">
+          <button type="button" class="filter-chip active" data-filter="all">ALL (10)</button>
+          <button type="button" class="filter-chip" data-filter="education">EDUCATION</button>
+          <button type="button" class="filter-chip" data-filter="internship">INTERNSHIPS</button>
+          <button type="button" class="filter-chip" data-filter="specialty">SECURITY / GAME / AI</button>
+          <button type="button" class="filter-chip" data-filter="career">CAREER TARGETS</button>
+        </div>
+
+        <div class="roadmap-timeline" id="roadmapTimeline">
+          <div class="timeline-spine" aria-hidden="true"></div>
+          <div class="roadmap-cards" id="roadmapCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTACT / UPLINK -->
+    <section id="contact" class="section" data-route="/contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">05 // DIRECT UPLINK</span>
+          <h2 class="section-title">INITIATE <span class="accent-cyan">TRANSMISSION</span></h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>DIRECT CHANNELS</h3>
+            <p class="contact-note">Available for 3D Web experiences, AI engineering, internships, and creative brand systems.</p>
+
+            <div class="channel-list">
+              <div class="channel-item">
+                <span class="channel-tag">TEL / WECHAT</span>
+                <div class="channel-row">
+                  <a href="tel:+916375741585" class="channel-val">+916375741585</a>
+                  <button type="button" class="copy-btn" data-copy="+916375741585">COPY</button>
+                </div>
+              </div>
+              <div class="channel-item">
+                <span class="channel-tag">GITHUB</span>
+                <a href="https://github.com/Shivraj789" target="_blank" rel="noopener noreferrer" class="channel-val">github.com/Shivraj789 ↗</a>
+              </div>
+              <div class="channel-item">
+                <span class="channel-tag">LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/shivraj-singh-b64ba0378" target="_blank" rel="noopener noreferrer" class="channel-val">shivraj-singh-b64ba0378 ↗</a>
+              </div>
+              <div class="channel-item">
+                <span class="channel-tag">X / TWITTER</span>
+                <a href="https://x.com/ShivrajSensei" target="_blank" rel="noopener noreferrer" class="channel-val">@ShivrajSensei ↗</a>
+              </div>
+              <div class="channel-item">
+                <span class="channel-tag">INSTAGRAM</span>
+                <a href="https://www.instagram.com/shivraj58961/" target="_blank" rel="noopener noreferrer" class="channel-val">@shivraj58961 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="uplink-form" id="uplinkForm">
+            <div class="form-head">
+              <span>TERMINAL // MESSAGE_DISPATCH</span>
+              <span class="status-online">● READY</span>
+            </div>
+            <label class="field">
+              <span>SENDER_NAME</span>
+              <input type="text" name="name" required placeholder="e.g. Akira / Hiring Lead" />
+            </label>
+            <label class="field">
+              <span>CONTACT_EMAIL_OR_HANDLE</span>
+              <input type="text" name="contact" required placeholder="you@domain.com or @handle" />
+            </label>
+            <label class="field">
+              <span>MISSION_BRIEF</span>
+              <textarea name="message" rows="4" required placeholder="Tell Shivraj about your 3D website, AI system, or engineering role..."></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn-cyber btn-cyber--cyan">TRANSMIT SIGNAL →</button>
+              <span class="form-feedback" id="formFeedback" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 SHIVRAJ SINGH (シヴラージ) • BUILT WITH THREE.JS + WEB AUDIO</span>
+      <div class="footer-links">
+        <button type="button" class="text-btn" id="trigger404Btn">SIGNAL_404 // TEST</button>
+        <a href="#hero" data-section="hero" data-route="/">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Anime OST Music Deck -->
+  <aside class="music-deck" id="musicDeck" aria-label="Anime Background Music Player">
+    <div class="deck-header">
+      <div class="deck-badge">
+        <span class="pulse-dot" id="deckDot"></span>
+        <span id="trackCode">OST-01</span>
+      </div>
+      <div class="deck-controls-mini">
+        <button type="button" class="mini-btn" id="sfxToggleBtn" title="Toggle UI Sound FX">SFX: ON</button>
+        <button type="button" class="mini-btn" id="deckCollapseBtn" title="Minimize/Expand Player" aria-label="Collapse Music Player">▾</button>
+      </div>
+    </div>
+
+    <div class="deck-body" id="deckBody">
+      <div class="track-info">
+        <strong id="trackTitle">KESSOKU NIGHTS</strong>
+        <small id="trackSub">Bocchi Lo-Fi Anime Synth</small>
+      </div>
+
+      <!-- Real-time FFT Equalizer Bars -->
+      <div class="eq-bars" id="eqBars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="deck-transport">
+        <button type="button" class="transport-btn play" id="deckPlayBtn" aria-label="Play or Pause Music">▶ PLAY</button>
+        <button type="button" class="transport-btn" id="deckNextBtn" aria-label="Next Anime Track">NEXT ⏭</button>
+        <label class="upload-track-btn" title="Load your own MP3/Audio file">
+          + MP3
+          <input type="file" id="customAudioInput" accept="audio/*" hidden />
+        </label>
+      </div>
+
+      <div class="track-pills" id="trackPills">
+        <button type="button" class="track-pill active" data-track="0">01 KESSOKU</button>
+        <button type="button" class="track-pill" data-track="1">02 MIKU</button>
+        <button type="button" class="track-pill" data-track="2">03 SHIBUYA</button>
+      </div>
+
+      <label class="volume-row">
+        <span>VOL</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.55" aria-label="Music Volume" />
+      </label>
+    </div>
+  </aside>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close Project Details">✕</button>
+      <img id="modalCover" src="" alt="" class="modal-cover" />
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="badge-pill" id="modalBadge"></span>
+          <span class="mono-tag" id="modalCode"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc" class="modal-desc"></p>
+        <ul id="modalHighlights" class="modal-highlights"></ul>
+        <div id="modalStack" class="modal-stack"></div>
+        <div class="modal-actions">
+          <a id="modalRepoLink" href="https://github.com/Shivraj789" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber--cyan">
+            VIEW ON GITHUB ↗
+          </a>
+          <button type="button" class="btn-cyber btn-cyber--ghost" id="modalCloseBtn2">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Resume / CV Modal -->
+  <div class="modal-backdrop hidden" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal-card modal-card--wide">
+      <button type="button" class="modal-close" id="closeResumeModal" aria-label="Close Resume">✕</button>
+      <div class="resume-sheet">
+        <div class="resume-top">
+          <div>
+            <span class="mono-tag">CURRICULUM VITAE // シヴラージ</span>
+            <h3 id="resumeTitle">SHIVRAJ SINGH</h3>
+            <p>3D Creative Developer • AI &amp; ML Engineer • Android Security &amp; UI/UX Brand Designer</p>
+          </div>
+          <div class="resume-contact">
+            <span>Tel/WeChat: +916375741585</span>
+            <span>GitHub: github.com/Shivraj789</span>
+            <span>X: @ShivrajSensei</span>
+          </div>
+        </div>
+        <div class="resume-cols">
+          <div>
+            <h4>EDUCATION &amp; CERTIFICATIONS</h4>
+            <ul>
+              <li><strong>B.Tech (In Progress)</strong> — Engineering degree &amp; full-stack system design.</li>
+              <li><strong>Diploma (Completed)</strong> — Foundation in programming &amp; computer science.</li>
+              <li><strong>NIELIT Foundation</strong> — Computer fundamentals &amp; certification prep.</li>
+            </ul>
+            <h4>EXPERIENCE &amp; INTERNSHIPS</h4>
+            <ul>
+              <li><strong>Web Development Internship</strong> — Frontend &amp; Backend production delivery.</li>
+              <li><strong>AICTE Internship</strong> — Real-world applied engineering under AICTE programs.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>KEY PROJECTS</h4>
+            <ul>
+              <li><strong>ai-codebase-agent</strong> — LangGraph, RAG, AST code analysis &amp; FastAPI.</li>
+              <li><strong>smart-college-assistant</strong> — FAISS, OpenAI, FastAPI &amp; Streamlit.</li>
+              <li><strong>LumaAudio</strong> — Local MP4-to-MP3 conversion pipeline.</li>
+              <li><strong>Android Security &amp; Game Dev</strong> — APK reversing, Unity &amp; Godot 3D.</li>
+            </ul>
+            <h4>CAREER TARGETS</h4>
+            <ul>
+              <li>DSA, React, Node.js placement prep (Lenskart) &amp; Software Engineer (Honda / Product).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cyber btn-cyber--lime" id="printResumeBtn">PRINT / SAVE PDF</button>
+          <button type="button" class="btn-cyber btn-cyber--ghost" id="closeResumeBtn2">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro TV 404 Cyber Glitch Overlay (Only on unknown routes or test button) -->
+  <div class="tv404-overlay hidden" id="tv404Overlay" role="dialog" aria-modal="true" aria-label="404 Signal Lost">
+    <div class="tv404-stage">
+      <div class="tv-digits" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>
+      <div class="retro-tv">
+        <div class="tv-antenna"></div>
+        <div class="tv-bezel">
+          <div class="tv-screen">
+            <div class="tv-static"></div>
+            <span class="tv-glitch">SIGNAL LOST // NOT FOUND</span>
+            <small>UNKNOWN FREQUENCY DETECTED</small>
+          </div>
+        </div>
+      </div>
+      <p class="tv404-copy">That route doesn't exist in the 3D matrix. Return to the main cyber-lab.</p>
+      <button type="button" class="btn-cyber btn-cyber--cyan" id="exit404Btn">RETURN TO HOME_BASE →</button>
+    </div>
+  </div>
+
+  <!-- Cinema Video Modal -->
+  <div class="modal-backdrop hidden" id="videoModal" role="dialog" aria-modal="true" aria-label="Hologram Reel Cinema">
+    <div class="modal-card modal-card--wide">
+      <button type="button" class="modal-close" id="closeVideoModal" aria-label="Close Video Cinema">✕</button>
+      <div class="cinema-wrap">
+        <video id="cinemaVideo" class="cinema-video" src="/media/anime-reel.mp4" controls loop playsinline></video>
+      </div>
+      <div class="modal-body cinema-foot">
+        <span class="mono-tag">HOLOGRAM_REEL // 3D ANIME VISUALIZER</span>
+        <button type="button" class="btn-cyber btn-cyber--ghost" id="closeVideoBtn2">CLOSE CINEMA</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js?v=2.3"></script>
+</body>
+</html>

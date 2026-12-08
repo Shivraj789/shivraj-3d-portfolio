@@ -1,0 +1,16 @@
+{
+  "name": "shivraj-3d-portfolio",
+  "version": "2.0.0",
+  "description": "Next-level 3D Cyber-Anime Portfolio for Shivraj Singh (シヴラージ) featuring Three.js WebGL, GSAP choreography, and an interactive Web Audio Anime OST synthesizer.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Shivraj Singh (Shivraj789)",
+  "license": "MIT"
+}
