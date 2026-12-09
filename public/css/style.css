@@ -1661,6 +1661,15 @@ main, footer {
   color: var(--lime);
 }
 
+.form-feedback.is-error {
+  color: var(--magenta);
+}
+
+.btn-cyber:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.08);

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/css/style.css?v=2.5" />
+  <link rel="stylesheet" href="/css/style.css?v=2.6" />
 </head>
 <body>
   <!-- Custom Desktop Cyber Reticle Cursor -->
@@ -390,24 +390,28 @@
 
           <form class="uplink-form" id="uplinkForm">
             <div class="form-head">
-              <span>TERMINAL // MESSAGE_DISPATCH</span>
-              <span class="status-online">● READY</span>
+              <span>TERMINAL // EMAILJS_DISPATCH</span>
+              <span class="status-online" id="emailJsStatusBadge">● READY</span>
             </div>
             <label class="field">
-              <span>SENDER_NAME</span>
-              <input type="text" name="name" required placeholder="e.g. Akira / Hiring Lead" />
+              <span>YOUR_NAME</span>
+              <input type="text" name="name" id="senderName" required placeholder="e.g. Akira / Hiring Lead" />
             </label>
             <label class="field">
-              <span>CONTACT_EMAIL_OR_HANDLE</span>
-              <input type="text" name="contact" required placeholder="you@domain.com or @handle" />
+              <span>YOUR_EMAIL</span>
+              <input type="email" name="email" id="senderEmail" required placeholder="client@domain.com" />
+            </label>
+            <label class="field">
+              <span>PHONE / HANDLE (OPTIONAL)</span>
+              <input type="text" name="phone" id="senderPhone" placeholder="+91... or @handle" />
             </label>
             <label class="field">
               <span>MISSION_BRIEF</span>
-              <textarea name="message" rows="4" required placeholder="Tell Shivraj about your 3D website, AI system, or engineering role..."></textarea>
+              <textarea name="message" id="senderMessage" rows="4" required placeholder="Tell Shivraj about your 3D website, AI system, or engineering role..."></textarea>
             </label>
             <div class="form-actions">
-              <button type="submit" class="btn-cyber btn-cyber--cyan">TRANSMIT SIGNAL →</button>
-              <span class="form-feedback" id="formFeedback" role="status"></span>
+              <button type="submit" class="btn-cyber btn-cyber--cyan" id="uplinkSubmitBtn">TRANSMIT SIGNAL →</button>
+              <span class="form-feedback" id="formFeedback" role="status" aria-live="polite"></span>
             </div>
           </form>
         </div>
@@ -587,6 +591,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/main.js?v=2.5"></script>
+  <script type="module" src="/js/main.js?v=2.6"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
-import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.5';
-import { buildProjectCoverDataUri } from './gfxArt.js?v=2.5';
-import { AnimeAudioEngine } from './animeAudio.js?v=2.5';
-import { CyberScene3D } from './scene3d.js?v=2.5';
+import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.6';
+import { buildProjectCoverDataUri } from './gfxArt.js?v=2.6';
+import { AnimeAudioEngine } from './animeAudio.js?v=2.6';
+import { CyberScene3D } from './scene3d.js?v=2.6';
+import { EMAILJS_CONFIG } from './emailConfig.js?v=2.6';
 
 const BASE_PATH = (window.__BASE_PATH__ || '/').replace(/\/+$/, '') || '';
 
@@ -718,8 +719,46 @@ function initHologramVideo() {
 }
 
 // ------------------------------------------------------------
-// 9. Contact Uplink & Copy Helper
+// 9. Contact Uplink (EmailJS v4 + Full Variable Mapping)
 // ------------------------------------------------------------
+function isEmailJsConfigured(cfg) {
+  return Boolean(
+    cfg &&
+    cfg.serviceId && !cfg.serviceId.startsWith('YOUR_') &&
+    cfg.templateId && !cfg.templateId.startsWith('YOUR_') &&
+    cfg.publicKey && !cfg.publicKey.startsWith('YOUR_')
+  );
+}
+
+async function sendViaEmailJs(templateParams) {
+  const { serviceId, templateId, publicKey } = EMAILJS_CONFIG;
+  try {
+    const mod = await import('https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm');
+    const emailjs = mod.default || mod;
+    if (emailjs && typeof emailjs.send === 'function') {
+      return await emailjs.send(serviceId, templateId, templateParams, { publicKey });
+    }
+  } catch {
+    // Fallback to EmailJS v1.0 REST endpoint if ESM CDN is unavailable
+  }
+
+  const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      template_params: templateParams,
+    }),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `HTTP ${res.status}`);
+  }
+  return { status: res.status };
+}
+
 function initContactTerminal() {
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -738,16 +777,68 @@ function initContactTerminal() {
 
   const form = document.getElementById('uplinkForm');
   const feedback = document.getElementById('formFeedback');
-  form?.addEventListener('submit', (e) => {
+  const submitBtn = document.getElementById('uplinkSubmitBtn');
+  const statusBadge = document.getElementById('emailJsStatusBadge');
+
+  const configured = isEmailJsConfigured(EMAILJS_CONFIG);
+  if (statusBadge) {
+    statusBadge.textContent = configured ? '● EMAILJS ONLINE' : '● KEYS NEEDED';
+  }
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    audioEngine.playSfx('warp');
-    scene3d.triggerBurst(1.1);
+    if (!feedback) return;
+
     const data = new FormData(form);
-    const sender = String(data.get('name') || '').trim();
-    if (feedback) {
-      feedback.textContent = `SIGNAL QUEUED FOR ${sender.toUpperCase()} — REACH DIRECTLY AT ${PROFILE.phone}`;
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const message = String(data.get('message') || '').trim();
+
+    if (!name || !email || !message) {
+      feedback.classList.add('is-error');
+      feedback.textContent = 'PLEASE FILL NAME, EMAIL, AND MESSAGE.';
+      return;
     }
-    form.reset();
+
+    if (!isEmailJsConfigured(EMAILJS_CONFIG)) {
+      feedback.classList.add('is-error');
+      feedback.textContent = `EMAILJS KEYS NOT SET IN public/js/emailConfig.js — REACH DIRECTLY AT ${PROFILE.phone}`;
+      return;
+    }
+
+    // Include all standard EmailJS template variable aliases so client fields never arrive blank
+    const templateParams = {
+      name,
+      from_name: name,
+      user_name: name,
+      email,
+      from_email: email,
+      user_email: email,
+      reply_to: email,
+      phone: phone || 'Not provided',
+      contact: phone ? `${email} / ${phone}` : email,
+      message,
+      title: `Portfolio Inquiry from ${name}`,
+      time: new Date().toLocaleString(),
+    };
+
+    feedback.classList.remove('is-error');
+    feedback.textContent = 'ENCRYPTING & TRANSMITTING VIA EMAILJS...';
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      await sendViaEmailJs(templateParams);
+      audioEngine.playSfx('warp');
+      scene3d.triggerBurst(1.1);
+      feedback.textContent = `SIGNAL DELIVERED FOR ${name.toUpperCase()} ✓ — CHECK YOUR INBOX`;
+      form.reset();
+    } catch (err) {
+      feedback.classList.add('is-error');
+      feedback.textContent = `TRANSMISSION FAILED: ${err?.text || err?.message || 'Check EmailJS IDs'}`;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 
