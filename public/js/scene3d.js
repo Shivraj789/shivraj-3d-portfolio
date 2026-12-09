@@ -45,10 +45,13 @@ export class CyberScene3D {
 
   async init() {
     try {
-      const THREE = await import(THREE_CDN);
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Three.js CDN timeout')), 3500)
+      );
+      const THREE = await Promise.race([import(THREE_CDN), timeoutPromise]);
       this._initThree(THREE);
     } catch (err) {
-      console.warn('Three.js CDN unavailable, activating offline 3D Canvas engine:', err);
+      console.warn('Three.js CDN unavailable or slow, activating offline 3D Canvas engine:', err);
       this._initFallback3D();
     }
   }

@@ -23,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/css/style.css?v=2.7" />
+  <link rel="stylesheet" href="/css/style.css?v=2.8" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 </head>
 <body>
   <!-- Custom Desktop Cyber Reticle Cursor -->
@@ -591,6 +592,13 @@
     </div>
   </div>
 
-  <script type="module" src="/js/main.js?v=2.7"></script>
+  <script>
+    // Failsafe: ensure boot overlay never locks the page even on slow networks
+    setTimeout(function () {
+      var b = document.getElementById('bootScreen');
+      if (b) b.classList.add('is-done');
+    }, 1800);
+  </script>
+  <script type="module" src="/js/main.js?v=2.8"></script>
 </body>
 </html>

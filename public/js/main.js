@@ -1,8 +1,8 @@
-import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.7';
-import { buildProjectCoverDataUri } from './gfxArt.js?v=2.7';
-import { AnimeAudioEngine } from './animeAudio.js?v=2.7';
-import { CyberScene3D } from './scene3d.js?v=2.7';
-import { EMAILJS_CONFIG } from './emailConfig.js?v=2.7';
+import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.8';
+import { buildProjectCoverDataUri } from './gfxArt.js?v=2.8';
+import { AnimeAudioEngine } from './animeAudio.js?v=2.8';
+import { CyberScene3D } from './scene3d.js?v=2.8';
+import { EMAILJS_CONFIG } from './emailConfig.js?v=2.8';
 
 const BASE_PATH = (window.__BASE_PATH__ || '/').replace(/\/+$/, '') || '';
 
@@ -36,20 +36,13 @@ let activeProjectIndex = 0;
 let activeViewMode = 'carousel';
 
 // ------------------------------------------------------------
-// 1. Boot Sequence & Init
+// 1. Boot Sequence & Init (Non-blocking — never gets stuck)
 // ------------------------------------------------------------
-async function bootApp() {
+function bootApp() {
   const progressEl = document.getElementById('bootProgress');
   const bootScreen = document.getElementById('bootScreen');
 
-  if (progressEl) progressEl.style.width = '48%';
-  await scene3d.init();
-  if (progressEl) progressEl.style.width = '100%';
-
-  setTimeout(() => {
-    bootScreen?.classList.add('is-done');
-    initAnimations();
-  }, 340);
+  if (progressEl) progressEl.style.width = '65%';
 
   renderSkills();
   renderProjects();
@@ -63,6 +56,18 @@ async function bootApp() {
   initScrollTracking();
   handleInitialRoute();
   startVisualizerLoop();
+
+  if (progressEl) progressEl.style.width = '100%';
+
+  setTimeout(() => {
+    bootScreen?.classList.add('is-done');
+    initAnimations();
+  }, 280);
+
+  // Initialize 3D WebGL scene asynchronously so slow CDNs never freeze the UI
+  scene3d.init().catch((err) => {
+    console.warn('3D scene init warning:', err);
+  });
 }
 
 // ------------------------------------------------------------
@@ -70,22 +75,30 @@ async function bootApp() {
 // ------------------------------------------------------------
 async function initAnimations() {
   try {
-    const gsapMod = await import('https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm');
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('GSAP CDN timeout')), 2500)
+    );
+    const gsapMod = await Promise.race([
+      import('https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm'),
+      timeoutPromise,
+    ]);
     const gsap = gsapMod.default || gsapMod.gsap;
     if (gsap) {
       gsap.from('.gfx-selection-box', {
-        y: 28,
+        y: 22,
         opacity: 0,
-        duration: 0.85,
+        duration: 0.75,
         ease: 'power3.out',
+        clearProps: 'opacity,transform',
       });
       gsap.from('.hero-cta-row .btn-cyber', {
-        y: 16,
+        y: 14,
         opacity: 0,
-        stagger: 0.08,
-        duration: 0.65,
-        delay: 0.15,
+        stagger: 0.06,
+        duration: 0.55,
+        delay: 0.1,
         ease: 'power2.out',
+        clearProps: 'opacity,transform',
       });
     }
   } catch {
