@@ -1,8 +1,8 @@
-import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.6';
-import { buildProjectCoverDataUri } from './gfxArt.js?v=2.6';
-import { AnimeAudioEngine } from './animeAudio.js?v=2.6';
-import { CyberScene3D } from './scene3d.js?v=2.6';
-import { EMAILJS_CONFIG } from './emailConfig.js?v=2.6';
+import { PROFILE, SKILLS, PROJECTS, ROADMAP } from './data.js?v=2.7';
+import { buildProjectCoverDataUri } from './gfxArt.js?v=2.7';
+import { AnimeAudioEngine } from './animeAudio.js?v=2.7';
+import { CyberScene3D } from './scene3d.js?v=2.7';
+import { EMAILJS_CONFIG } from './emailConfig.js?v=2.7';
 
 const BASE_PATH = (window.__BASE_PATH__ || '/').replace(/\/+$/, '') || '';
 
@@ -732,10 +732,15 @@ function isEmailJsConfigured(cfg) {
 
 async function sendViaEmailJs(templateParams) {
   const { serviceId, templateId, publicKey } = EMAILJS_CONFIG;
+  if (window.emailjs && typeof window.emailjs.send === 'function') {
+    window.emailjs.init({ publicKey });
+    return await window.emailjs.send(serviceId, templateId, templateParams, { publicKey });
+  }
   try {
     const mod = await import('https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm');
     const emailjs = mod.default || mod;
     if (emailjs && typeof emailjs.send === 'function') {
+      emailjs.init({ publicKey });
       return await emailjs.send(serviceId, templateId, templateParams, { publicKey });
     }
   } catch {
