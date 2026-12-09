@@ -736,20 +736,51 @@ function initContactTerminal() {
     });
   });
 
-  const form = document.getElementById('uplinkForm');
-  const feedback = document.getElementById('formFeedback');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
+  
+emailjs.init({
+  publicKey: '6R_2BaWK_BSOec_1s'
+});
+
+const form = document.getElementById('uplinkForm');
+const feedback = document.getElementById('formFeedback');
+
+form?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = new FormData(form);
+  const sender = String(data.get('name') || '').trim();
+
+  if (feedback) {
+    feedback.textContent = 'TRANSMITTING SIGNAL...';
+  }
+
+  try {
     audioEngine.playSfx('warp');
     scene3d.triggerBurst(1.1);
-    const data = new FormData(form);
-    const sender = String(data.get('name') || '').trim();
+
+    await emailjs.sendForm(
+      'service_5lcscu4',
+      'template_827s5ed',
+      form
+    );
+
     if (feedback) {
-      feedback.textContent = `SIGNAL QUEUED FOR ${sender.toUpperCase()} — REACH DIRECTLY AT ${PROFILE.phone}`;
+      feedback.textContent =
+        `SIGNAL DELIVERED — THANK YOU ${sender.toUpperCase()}! REACH DIRECTLY AT ${PROFILE.phone}`;
     }
+
     form.reset();
-  });
-}
+
+  } catch (error) {
+    console.error('Email error:', error);
+
+    if (feedback) {
+      feedback.textContent =
+        'TRANSMISSION FAILED — PLEASE RETRY.';
+    }
+  }
+});
+
 
 // ------------------------------------------------------------
 // 10. Custom Cyber Cursor
