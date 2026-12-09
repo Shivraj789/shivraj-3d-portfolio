@@ -387,29 +387,59 @@
               </div>
             </div>
           </div>
+<form class="uplink-form" id="uplinkForm">
+  <div class="form-head">
+    <span>TERMINAL // MESSAGE_DISPATCH</span>
+    <span class="status-online">● READY</span>
+  </div>
 
-          <form class="uplink-form" id="uplinkForm">
-            <div class="form-head">
-              <span>TERMINAL // MESSAGE_DISPATCH</span>
-              <span class="status-online">● READY</span>
-            </div>
-            <label class="field">
-              <span>SENDER_NAME</span>
-              <input type="text" name="name" required placeholder="e.g. Akira / Hiring Lead" />
-            </label>
-            <label class="field">
-              <span>CONTACT_EMAIL_OR_HANDLE</span>
-              <input type="text" name="contact" required placeholder="you@domain.com or @handle" />
-            </label>
-            <label class="field">
-              <span>MISSION_BRIEF</span>
-              <textarea name="message" rows="4" required placeholder="Tell Shivraj about your 3D website, AI system, or engineering role..."></textarea>
-            </label>
-            <div class="form-actions">
-              <button type="submit" class="btn-cyber btn-cyber--cyan">TRANSMIT SIGNAL →</button>
-              <span class="form-feedback" id="formFeedback" role="status"></span>
-            </div>
-          </form>
+  <label class="field">
+    <span>SENDER_NAME</span>
+    <input
+      type="text"
+      name="name"
+      required
+      placeholder="e.g. Akira / Hiring Lead"
+    />
+  </label>
+
+  <label class="field">
+    <span>CONTACT_EMAIL_OR_HANDLE</span>
+    <input
+      type="text"
+      name="contact"
+      required
+      placeholder="you@domain.com or @handle"
+    />
+  </label>
+
+  <label class="field">
+    <span>MISSION_BRIEF</span>
+    <textarea
+      name="message"
+      rows="4"
+      required
+      placeholder="Tell Shivraj about your 3D website, AI system, or engineering role..."
+    ></textarea>
+  </label>
+
+  <div class="form-actions">
+    <button
+      type="submit"
+      class="btn-cyber btn-cyber--cyan"
+      id="submitBtn"
+    >
+      TRANSMIT SIGNAL →
+    </button>
+
+    <span
+      class="form-feedback"
+      id="formFeedback"
+      role="status"
+      aria-live="polite"
+    ></span>
+  </div>
+</form>
         </div>
       </div>
     </section>
